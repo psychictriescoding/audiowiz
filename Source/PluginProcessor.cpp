@@ -124,7 +124,8 @@ void AudioWizAudioProcessor::closeBroadcastDevice()
 
 void AudioWizAudioProcessor::releaseResources()
 {
-    closeBroadcastDevice();
+    // Hosts may call this whenever transport playback stops. Keep the independent
+    // broadcast endpoint alive until the user disconnects or the plug-in is destroyed.
 }
 
 void AudioWizAudioProcessor::audioDeviceAboutToStart(juce::AudioIODevice*)
