@@ -24,7 +24,10 @@ public:
   detail.setFont(juce::Font(juce::FontOptions("Georgia",11,juce::Font::plain)));detail.setJustificationType(juce::Justification::topLeft);addAndMakeVisible(detail);
   auto error=manager.initialise(0,2,nullptr,true);if(error.isNotEmpty())lastDeviceError=error;
   selector=std::make_unique<juce::AudioDeviceSelectorComponent>(manager,0,0,1,2,false,false,true,false);addAndMakeVisible(*selector);
-  manager.addAudioCallback(&callback);ring.openExisting();startTimerHz(2);updateStatus();
+  ring.openExisting();
+  // Drop any audio left by a previous Bridge session before playback starts.
+  ring.discardBufferedAudio();
+  manager.addAudioCallback(&callback);startTimerHz(2);updateStatus();
  }
  ~BridgeComponent() override{stopTimer();manager.removeAudioCallback(&callback);}
  void paint(juce::Graphics& g) override{
