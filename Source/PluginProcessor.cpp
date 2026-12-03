@@ -36,4 +36,5 @@ void AudioWizAudioProcessor::setStateInformation(const void* data,int size){
  if(auto xml=getXmlFromBinary(data,size))if(xml->hasTagName(parameters.state.getType()))
   parameters.replaceState(juce::ValueTree::fromXml(*xml));
 }
+juce::AudioProcessorEditor* AudioWizAudioProcessor::createEditor(){return new AudioWizAudioProcessorEditor(*this);}
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter(){return new AudioWizAudioProcessor();}
