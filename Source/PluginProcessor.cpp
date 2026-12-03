@@ -95,6 +95,10 @@ bool AudioWizAudioProcessor::openBroadcastDevice(const DeviceChoice& choice, int
     setup.inputChannels.clear();
     setup.outputChannels.clear();
     setup.outputChannels.setRange(0, 2, true);
+    // Request the host's current sample rate so the send and FL master do not
+    // run at different nominal rates and slowly drift against the FIFO.
+    if (getSampleRate() > 0.0)
+        setup.sampleRate = getSampleRate();
     setup.bufferSize = bufferSize;
     broadcastBufferSize = bufferSize;
 
