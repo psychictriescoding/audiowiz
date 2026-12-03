@@ -24,6 +24,7 @@ public:
  void markBridgeAlive() noexcept;
  int write(const float*,const float*,int) noexcept;
  void read(float* const*,int,int) noexcept;
+ void discardBufferedAudio() noexcept;
 private:
 #ifdef _WIN32
  struct alignas(8) SharedState {
