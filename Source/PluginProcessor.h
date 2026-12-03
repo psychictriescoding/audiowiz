@@ -21,5 +21,8 @@ public:
 private:
  static juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
  SharedAudioRing sharedRing;
+ std::atomic<float>* sendEnabledParameter=nullptr;
+ std::atomic<float>* sendLevelParameter=nullptr;
+ juce::SmoothedValue<float> smoothedSendGain;
  JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(AudioWizAudioProcessor)
 };
