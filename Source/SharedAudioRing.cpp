@@ -44,6 +44,12 @@ int SharedAudioRing::write(const float* l,const float* r,int frames) noexcept {
  if(accepted) InterlockedExchange64(&state->writeFrame,w+accepted);
  InterlockedExchange(&state->producerLock,0); return accepted;
 }
+void SharedAudioRing::discardBufferedAudio() noexcept {
+ if(!state||InterlockedCompareExchange(&state->consumerLock,1,0)!=0) return;
+ const auto latestWrite=readCounter(&state->writeFrame);
+ InterlockedExchange64(&state->readFrame,latestWrite);
+ InterlockedExchange(&state->consumerLock,0);
+}
 void SharedAudioRing::read(float* const* out,int channels,int frames) noexcept {
  if(!out||frames<=0) return;
  for(int c=0;c<channels;++c) if(out[c]) std::memset(out[c],0,(size_t)frames*sizeof(float));
@@ -63,5 +69,5 @@ SharedAudioRing::~SharedAudioRing()=default;
 bool SharedAudioRing::openOrCreate(){return false;} bool SharedAudioRing::openExisting(){return false;}
 void SharedAudioRing::setSampleRate(double) noexcept{} double SharedAudioRing::getSampleRate() const noexcept{return 0;}
 bool SharedAudioRing::isBridgeAlive() const noexcept{return false;} void SharedAudioRing::markBridgeAlive() noexcept{}
-int SharedAudioRing::write(const float*,const float*,int) noexcept{return 0;} void SharedAudioRing::read(float* const*,int,int) noexcept{}
+int SharedAudioRing::write(const float*,const float*,int) noexcept{return 0;} void SharedAudioRing::read(float* const*,int,int) noexcept{} void SharedAudioRing::discardBufferedAudio() noexcept{}
 #endif
