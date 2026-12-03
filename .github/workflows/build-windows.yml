@@ -1,0 +1,23 @@
+name: Build Audio Wiz VST3
+
+on:
+  push:
+    branches: [ main, "feature/**" ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -A x64
+      - name: Build VST3
+        run: cmake --build build --config Release --target AudioWiz_VST3
+      - name: Upload VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: Audio-Wiz-VST3
+          path: build/AudioWiz_artefacts/Release/VST3/
+          if-no-files-found: error
