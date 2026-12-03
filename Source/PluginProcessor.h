@@ -53,8 +53,8 @@ private:
     void audioDeviceStopped() override;
 
     juce::AudioDeviceManager deviceManager;
-    juce::AbstractFifo fifo { 32768 };
-    juce::AudioBuffer<float> fifoBuffer { 2, 32768 };
+    juce::AbstractFifo fifo { 4096 };
+    juce::AudioBuffer<float> fifoBuffer { 2, 4096 };
     std::atomic<bool> deviceOpen { false };
     juce::String lastDeviceError;
     int broadcastBufferSize = 256;
