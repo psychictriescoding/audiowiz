@@ -17,11 +17,11 @@ public:
   subtitle.setText("(made by p$ychic)  /  LOCAL AUDIO ROUTING",juce::dontSendNotification);
   subtitle.setFont(juce::Font(juce::FontOptions("Georgia",11,juce::Font::italic)));subtitle.setColour(juce::Label::textColourId,juce::Colour(0xffb99a61));
   subtitle.setJustificationType(juce::Justification::centred);addAndMakeVisible(subtitle);
-  status.setColour(juce::Label::textColourId,juce::Colour(0xffe6dcc5));status.setFont(juce::Font(juce::FontOptions("Georgia",12)));
+  status.setColour(juce::Label::textColourId,juce::Colour(0xffe6dcc5));status.setFont(juce::Font(juce::FontOptions("Georgia",12,juce::Font::plain)));
   status.setJustificationType(juce::Justification::centredLeft);addAndMakeVisible(status);
   detail.setText("Choose the output for the broadcast copy. In OBS, add Application Audio Capture and select Audio Wiz Bridge.",
     juce::dontSendNotification);detail.setColour(juce::Label::textColourId,juce::Colour(0xffaaa596));
-  detail.setFont(juce::Font(juce::FontOptions("Georgia",11)));detail.setJustificationType(juce::Justification::topLeft);addAndMakeVisible(detail);
+  detail.setFont(juce::Font(juce::FontOptions("Georgia",11,juce::Font::plain)));detail.setJustificationType(juce::Justification::topLeft);addAndMakeVisible(detail);
   auto error=manager.initialise(0,2,nullptr,true);if(error.isNotEmpty())lastDeviceError=error;
   selector=std::make_unique<juce::AudioDeviceSelectorComponent>(manager,0,0,1,2,false,false,true,false);addAndMakeVisible(*selector);
   manager.addAudioCallback(&callback);ring.openExisting();startTimerHz(2);updateStatus();
